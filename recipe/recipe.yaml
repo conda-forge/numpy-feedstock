@@ -98,7 +98,6 @@ tests:
         - numpy.testing
         - numpy.testing.overrides
         - numpy.typing
-        - numpy.typing.mypy_plugin
         - numpy.version
         # some private modules that were once upon a time
         # determined to be useful packaging checks
