@@ -1,7 +1,7 @@
 context:
-  version: "2.5.5"
+  version: "2.6.0"
   # -1, or less, means "not a dev version", a number > -1 will emit postfix "rc${{ rc_num }}"
-  rc_num: -1
+  rc_num: 1
   version_rc: ${{ version }}${{ ("rc" ~ rc_num) if rc_num > -1 else "" }}
   # numpy will by default use the ABI feature level for the first numpy version
   # that added support for the oldest currently-supported CPython version; see
@@ -15,13 +15,13 @@ package:
   version: ${{ version_rc }}
 
 source:
-  - url: https://github.com/numpy/numpy/releases/download/v${{ version_rc }}/numpy-${{ version_rc }}.tar.gz
-    sha256: 5cddc243c75114ba845f01b1f87aca1572dbf7b6c2d88636ed3e1d2bccd7f1bf
+  - url: https://files.pythonhosted.org/packages/source/n/numpy/numpy-${{ version_rc }}.tar.gz
+    sha256: 879ec155e9c6b8acb4d80547785fb43254c5a0fbb7e3f6386713ecc3584c9b32
     patches:
       - patches/0001-avoid-backslashes-from-sneaking-into-__config__.py.patch
 
 build:
-  number: 1
+  number: 0
   skip: match(python, "<3.12")
   python:
     entry_points:
