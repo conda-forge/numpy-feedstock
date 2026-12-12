@@ -19,6 +19,8 @@ source:
     sha256: 879ec155e9c6b8acb4d80547785fb43254c5a0fbb7e3f6386713ecc3584c9b32
     patches:
       - patches/0001-avoid-backslashes-from-sneaking-into-__config__.py.patch
+      # backport https://github.com/numpy/numpy/pull/33646
+      - patches/0002-TST-simplify-and-slim-down-deadlock-test-helper-3363.patch
 
 build:
   number: 0
