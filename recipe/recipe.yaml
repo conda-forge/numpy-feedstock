@@ -23,7 +23,7 @@ source:
       - patches/0002-TST-simplify-and-slim-down-deadlock-test-helper-3363.patch
 
 build:
-  number: 0
+  number: 1
   skip: match(python, "<3.12")
   python:
     entry_points:
@@ -111,6 +111,20 @@ tests:
 
   - script:
       - f2py -h
+
+  # pkgconf finds numpy without further setup, and points to the right headers
+  - requirements:
+      run:
+        - pkgconf
+    script:
+      interpreter: python
+      content:
+        - import numpy, os, subprocess
+        - 'cmd = ["pkgconf", "--variable=includedir", "numpy"]'
+        - 'includedir = subprocess.run(cmd, check=True, capture_output=True, text=True).stdout.strip()'
+        - 'print(f"{includedir=}")'
+        # a wrong path in numpy.pc does not make pkgconf fail, so compare the directories
+        - 'assert os.path.samefile(includedir, numpy.get_include())'
 
   - requirements:
       run:

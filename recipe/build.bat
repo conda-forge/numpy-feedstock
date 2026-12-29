@@ -15,3 +15,6 @@ for /f %%f in ('dir /b /S .\dist') do (
     pip install %%f
     if %ERRORLEVEL% neq 0 exit 1
 )
+
+%PYTHON% "%RECIPE_DIR%\install_numpy_pc.py"
+if %ERRORLEVEL% neq 0 exit 1
